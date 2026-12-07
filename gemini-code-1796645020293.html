@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>داشبورد مدیریتی ایستگاه – خط ۷ مترو تهران</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#e3e5e7;--sf:#f4f5f6;--ink:#1b2430;--mut:#667180;--ln:#c9cdd2;--pl:#7b8794;--ac:#e8590c;--ok:#2f9e44;--wn:#e0a100;--bd:#d6336c;--bar:#1b2430;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--sf:#1d232a;--ink:#e8ebee;--mut:#97a1ad;--ln:#323a44;--pl:#78828e;--ac:#ff8a4c;--ok:#51cf66;--wn:#fcc419;--bd:#f06595;--bar:#e8ebee}}
+:root[data-theme="dark"]{--bg:#14181d;--sf:#1d232a;--ink:#e8ebee;--mut:#97a1ad;--ln:#323a44;--pl:#78828e;--ac:#ff8a4c;--ok:#51cf66;--wn:#fcc419;--bd:#f06595;--bar:#e8ebee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 Vazirmatn,Tahoma,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:22px;font-weight:800;margin:0}
+.sub{color:var(--mut);font-size:13px}
+button,.btn{font:inherit;font-weight:600;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ruler{margin:18px 0 8px;background:var(--sf);border:1px solid var(--ln);padding:14px 16px 10px}
+.track{position:relative;height:34px;background:repeating-linear-gradient(to left,var(--ln) 0 1px,transparent 1px 5%);border-bottom:2px solid var(--bar)}
+.fill{position:absolute;right:0;top:12px;height:22px;background:var(--bar)}
+.pm{position:absolute;top:0;height:34px;width:3px;background:var(--ac)}
+.rl{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-bottom:16px}
+.k{background:var(--sf);padding:10px 12px;border-top:4px solid var(--ln)}
+.k.g{border-color:var(--ok)}.k.y{border-color:var(--wn)}.k.r{border-color:var(--bd)}
+.k b{display:block;font-size:20px;font-weight:800}.k span{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+section{background:var(--sf);border:1px solid var(--ln);padding:14px 16px;min-width:0}
+h2{font-size:15px;margin:0 0 10px}
+.sc{overflow-x:auto}svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font:11px Vazirmatn,Tahoma,sans-serif}
+.ln{fill:none;stroke-width:2.5}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.bar{height:8px;background:var(--ln);position:relative;margin:3px 0}
+.bar i{position:absolute;right:0;top:0;height:8px}
+.tag{padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--ln);white-space:nowrap}
+.t-تأخیر,.t-بحرانی,.t-عمده{border-color:var(--bd);color:var(--bd)}.t-تکمیل{border-color:var(--ok);color:var(--ok)}
+#msg{margin:12px 0;padding:12px 16px;border:1px solid var(--ln);background:var(--sf)}
+#msg.err{border-color:var(--bd)}#msg ul{margin:6px 0 0;padding-inline-start:20px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:12px;height:3px;margin-inline-end:4px;vertical-align:middle}
+#vp{margin:12px 0}#vp .row{margin-bottom:8px}
+button.s{background:transparent;color:var(--ink);border:1px solid var(--ln);padding:5px 11px;font-weight:400}
+button.s.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+button.s.d{color:var(--bd);border-color:var(--bd)}
+tr.cur td{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.up{color:var(--ok)}.dn{color:var(--bd)}#vc{margin-top:14px}
+#gl{margin:16px 0}
+#gctl{margin-bottom:10px}
+#gctl input[type="url"],#gctl input[type="text"]{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:5px 10px;min-width:0}
+#gurl{flex:2 1 260px;text-align:left}
+#gcapin{flex:1 1 160px}
+.stage{position:relative;background:#000;aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#gb,#gb img{width:100%;height:100%}#gb img{object-fit:contain;display:block}
+.gempty{color:#cbd2d9;padding:24px;text-align:center}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;padding:0;background:rgba(0,0,0,.55);font-size:26px}
+#gp{inset-inline-start:0}#gn{inset-inline-end:0}
+#gth{display:flex;gap:6px;overflow-x:auto;margin-top:8px}#gth img{height:56px;width:auto;opacity:.55;cursor:pointer;border:2px solid transparent}#gth img.on{opacity:1;border-color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1 id="ttl">داشبورد مدیریتی ایستگاه – خط ۷ مترو تهران</h1><div class="sub" id="sub">فاز ساخت · داده‌ها از قالب مصوب اکسل وارد می‌شود</div></div>
+ <div class="row">
+  <input type="file" id="f" accept=".xlsx" hidden>
+  <input type="file" id="jf" accept=".json,application/json" hidden>
+  <button class="s" id="hist">تاریخچه نسخه‌ها</button>
+  <button class="s" id="jexp">بک‌آپ JSON</button>
+  <button class="s" id="jimp">ایمپورت JSON</button>
+  <button class="s" id="xexp">دانلود اکسل</button>
+  <button id="imp">ایمپورت فایل اکسل</button>
+ </div>
+</header>
+<div id="msg">برای شروع، فایل اکسل قالب مصوب (<b>L7_Station_Dashboard_Schema.xlsx</b>) یا فایل <b>بک‌آپ JSON</b> را ایمپورت کنید.</div>
+<section id="vp" hidden><h2>کنترل نسخه – تاریخچه ایمپورت</h2><div id="vl"></div><div id="vc"></div></section>
+<div id="app" hidden>
+ <div class="ruler"><div class="track"><div class="fill" id="fl"></div><div class="pm" id="pm"></div></div>
+  <div class="rl"><span id="r0"></span><span id="rm"></span><span id="r1"></span></div></div>
+ <div class="kpis" id="kp"></div>
+ <div class="grid">
+  <section><h2>منحنی S – پیشرفت تجمعی</h2><div class="sc" id="c1"></div><div class="lg"><span><i style="background:var(--pl)"></i>برنامه‌ای</span><span><i style="background:var(--ac)"></i>واقعی</span></div></section>
+  <section><h2>شاخص‌های SPI و CPI</h2><div class="sc" id="c2"></div><div class="lg"><span><i style="background:var(--bar)"></i>SPI</span><span><i style="background:var(--ac)"></i>CPI</span></div></section>
+  <section><h2>پیشرفت فعالیت‌ها</h2><div id="wb"></div></section>
+  <section><h2>بودجه، هزینه واقعی و برآورد نهایی (میلیارد تومان)</h2><div id="cb"></div></section>
+  <section><h2>NCRهای باز</h2><div id="nc"></div></section>
+  <section><h2>ریسک‌های برتر</h2><div id="rk"></div></section>
+  <section><h2>اقدامات معوق</h2><div id="ia"></div></section>
+  <section><h2>تغییرات و ادعاها</h2><div id="co"></div></section>
+ </div>
+</div>
+<section id="gl" tabindex="0"><h2>گالری تصاویر پیشرفت کارگاه</h2>
+<div class="row" id="gctl">
+ <input type="url" id="gurl" dir="ltr" placeholder="https://... آدرس تصویر ابری (Image Address)" aria-label="آدرس تصویر ابری">
+ <input type="text" id="gcapin" placeholder="عنوان / شرح تصویر (اختیاری)" aria-label="عنوان تصویر">
+ <button class="s p" id="gurladd">افزودن از لینک</button>
+ <input type="file" id="gf" accept="image/*" multiple hidden>
+ <button class="s" id="gadd">آپلود فایل</button>
+ <button class="s d" id="gdel">حذف تصویر جاری</button>
+ <span class="sub" id="gst"></span>
+</div>
+<div class="stage"><div id="gb"></div><button class="nv" id="gp" aria-label="تصویر قبلی">›</button><button class="nv" id="gn" aria-label="تصویر بعدی">‹</button></div>
+<div class="row" style="margin-top:6px"><span id="gcap" class="sub"></span><button class="s" id="gpl">پخش خودکار</button></div><div id="gth"></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const REQ={Station_Info:['Station_ID','Station_Name','Data_Date','BAC_MRial','Contract_Start','Contract_End_Planned','Chainage_Start_m','Chainage_End_m'],
+WBS_Activities:['Activity_ID','Activity_Name','Weight_Pct','Planned_Pct','Actual_Pct','Status'],
+Monthly_Progress:['Period_ID','Period_Jalali','Planned_Cum_Pct','Actual_Cum_Pct','SPI','CPI'],
+Cost_Breakdown:['Cost_ID','Cost_Category','Budget_MRial','Actual_MRial','Forecast_MRial'],
+Payment_Statements:['Invoice_ID','Status','Outstanding_MRial'],
+Change_Orders:['CO_ID','Title','Type','Cost_Impact_MRial','Time_Impact_Days','Status'],
+Procurement:['Item_ID','Item_Name','Delay_Days'],Resources_Monthly:['Resource_ID','Period_End','Total_Manpower'],
+HSE_Monthly:['HSE_ID','Period_End','LTI'],Quality_NCR:['NCR_ID','Description','Severity','Status','Days_Open'],
+Risk_Register:['Risk_ID','Description','Score','Level','Status'],Issues_Actions:['Action_ID','Description','Due_Date','Status','Overdue_Flag'],
+KPI_Summary:['KPI_Key','KPI_Name','Value','Unit','RAG_Status']};
+const $=s=>document.querySelector(s),num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
+const nf=(v,d=0)=>Number(v).toLocaleString('fa-IR',{maximumFractionDigits:d}),pc=v=>nf(v*100,1)+'٪';
+const dt=v=>v instanceof Date?v.toLocaleDateString('fa-IR'):(v??'');
+const bn=v=>nf(v/10000);
+$('#imp').onclick=()=>$('#f').click();
+$('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{load(XLSX.read(r.result,{type:'array',cellDates:true}),f.name)}catch(x){msg('فایل خوانده نشد. یک فایل xlsx معتبر انتخاب کنید.',['جزئیات: '+x.message])}};
+ r.readAsArrayBuffer(f);e.target.value=''};
+function msg(t,l){const m=$('#msg');m.className=l?'err':'';m.innerHTML='<b>'+t+'</b>'+(l?'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');m.hidden=false}
+function load(w,name){const D={},bad=[];
+ for(const [s,keys] of Object.entries(REQ)){const ws=w.Sheets[s];if(!ws){bad.push('شیت <b>'+s+'</b> وجود ندارد.');continue}
+  const rows=XLSX.utils.sheet_to_json(ws,{range:1,defval:null});const have=Object.keys(rows[0]||{});
+  const miss=keys.filter(k=>!have.includes(k));
+  if(!rows.length)bad.push('شیت <b>'+s+'</b> داده ندارد.');
+  if(miss.length)bad.push('در شیت <b>'+s+'</b> این ستون‌ها (ردیف ۲) یافت نشد: '+miss.join('، '));D[s]=rows}
+ if(bad.length){$('#app').hidden=true;return msg('فایل با قالب مصوب مطابقت ندارد؛ ایمپورت انجام نشد.',bad)}
+ $('#msg').hidden=true;render(D);addVer(D,name)}
+function line(id,labels,series,min,max,ref){const W=640,H=250,L=44,R=12,T=10,B=34,n=labels.length;
+ const X=i=>W-R-(W-L-R)*(n>1?i/(n-1):0),Y=v=>T+(H-T-B)*(1-(v-min)/(max-min));let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let k=0;k<=4;k++){const v=min+(max-min)*k/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${ref?nf(v,1):nf(v*100)+'٪'}</text>`}
+ if(ref)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--mut)" stroke-dasharray="4 4"/>`;
+ labels.forEach((l,i)=>{if(i%3==0||i==n-1)s+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle">${l}</text>`});
+ for(const [vals,c] of series){const p=vals.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+  s+=`<polyline class="ln" stroke="${c}" points="${p.map(q=>q.join(',')).join(' ')}"/>`;const q=p[p.length-1];if(q)s+=`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${c}"/>`}
+ $(id).innerHTML=s+'</svg>'}
+const VK='l7_versions';let V=[],cur=null,sel=new Set(),pend=null;
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h};
+const isoRev=(k,x)=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x)?new Date(x):x;
+function vLoad(){try{V=JSON.parse(localStorage.getItem(VK)||'[]',isoRev)}catch(e){V=[]}}
+function vSave(){for(;;){try{localStorage.setItem(VK,JSON.stringify(V));return true}catch(e){if(V.length<=1){msg('ذخیره تاریخچه در مرورگر ممکن نشد؛ نسخه‌ها فقط تا بستن صفحه می‌مانند.');return false}V.shift()}}}
+function addVer(D,name){const last=V[V.length-1],h=hash(JSON.stringify(D));
+ if(last&&last.h===h){cur=last.id;vRender();$('#vp').hidden=false;return msg('این فایل با نسخه v'+nf(last.n)+' یکسان است؛ نسخه جدید ثبت نشد.')}
+ const K=Object.fromEntries(D.KPI_Summary.map(k=>[k.KPI_Key,num(k.Value)]));
+ const v={id:Date.now(),n:Math.max(0,...V.map(x=>x.n))+1,name,h,dd:D.Station_Info[0].Data_Date,K,D};
+ V.push(v);cur=v.id;vSave();vRender();$('#vp').hidden=false}
+function vShow(id){const v=V.find(x=>x.id==id);if(!v)return;cur=v.id;$('#msg').hidden=true;render(v.D);vRender()}
+function vRender(){const el=$('#vl');
+ if(!V.length){el.innerHTML='<div class="sub">هنوز نسخه‌ای ایمپورت نشده است. هر فایل جدید به‌صورت یک نسخه ثبت می‌شود.</div>';$('#vc').innerHTML='';return}
+ const rows=V.slice().reverse().map(v=>{const i=V.indexOf(v),p=V[i-1],a=v.K.Actual_Progress,pa=p?p.K.Actual_Progress:null,d=a!=null&&pa!=null?a-pa:null;
+  return `<tr class="${v.id==cur?'cur':''}"><td><input type="checkbox" data-s="${v.id}" ${sel.has(v.id)?'checked':''} aria-label="انتخاب نسخه ${v.n}"></td><td><b>v${nf(v.n)}</b></td><td>${v.name||''}</td><td>${new Date(v.id).toLocaleString('fa-IR')}</td><td>${dt(v.dd)}</td><td>${a==null?'—':pc(a)}</td><td>${d==null?'—':`<span class="${d>=0?'up':'dn'}">${d>=0?'+':'−'}${pc(Math.abs(d))}</span>`}</td><td>${v.K.SPI_Current==null?'—':nf(v.K.SPI_Current,2)}</td><td>${v.K.CPI_Current==null?'—':nf(v.K.CPI_Current,2)}</td><td><button class="s" data-v="${v.id}">نمایش</button> <button class="s d" data-x="${v.id}">${pend==v.id?'تأیید حذف':'حذف'}</button></td></tr>`}).join('');
+ el.innerHTML=`<div class="row"><button class="s" id="cmp">مقایسه دو نسخه انتخاب‌شده</button><button class="s d" id="clr">${pend==='all'?'تأیید پاک‌کردن همه':'پاک‌کردن تاریخچه'}</button><span class="sub">تاریخچه فقط در همین مرورگر نگه‌داری می‌شود. ردیف رنگی، نسخه در حال نمایش است.</span></div><div class="sc"><table><tr><th></th><th>نسخه</th><th>فایل</th><th>زمان ایمپورت</th><th>تاریخ گزارش</th><th>پیشرفت واقعی</th><th>تغییر</th><th>SPI</th><th>CPI</th><th></th></tr>${rows}</table></div>`}
+function vCmp(){const s=[...sel].map(id=>V.find(v=>v.id==id)).filter(Boolean).sort((a,b)=>a.n-b.n);
+ if(s.length!==2)return $('#vc').innerHTML='<div class="sub">دقیقاً دو نسخه را با چک‌باکس انتخاب کنید.</div>';
+ const [A,B]=s,N={},U={};B.D.KPI_Summary.forEach(k=>{N[k.KPI_Key]=k.KPI_Name;U[k.KPI_Key]=k.Unit});
+ const f=(k,v)=>U[k]==='درصد'?pc(v):U[k]==='م.ریال'?bn(v):nf(v,2);
+ const rows=Object.keys(B.K).map(k=>{const x=A.K[k],y=B.K[k];if(x==null&&y==null)return'';const d=x!=null&&y!=null?y-x:null;
+  return `<tr><td>${N[k]}</td><td>${x==null?'—':f(k,x)}</td><td>${y==null?'—':f(k,y)}</td><td>${d==null?'—':(d>0?'+':'')+f(k,d)}</td></tr>`}).join('');
+ const ap=Object.fromEntries(A.D.WBS_Activities.map(a=>[a.Activity_ID,a])),
+ ch=B.D.WBS_Activities.filter(b=>ap[b.Activity_ID]&&num(ap[b.Activity_ID].Actual_Pct)!==num(b.Actual_Pct)).map(b=>`<tr><td>${b.Activity_Name}</td><td>${pc(num(ap[b.Activity_ID].Actual_Pct)||0)}</td><td>${pc(num(b.Actual_Pct)||0)}</td></tr>`).join('');
+ $('#vc').innerHTML=`<h2>مقایسه v${nf(A.n)} با v${nf(B.n)}</h2><div class="grid"><div class="sc"><table><tr><th>شاخص</th><th>v${nf(A.n)}</th><th>v${nf(B.n)}</th><th>تغییر</th></tr>${rows}</table></div><div class="sc"><table><tr><th>فعالیت‌های تغییرکرده</th><th>v${nf(A.n)}</th><th>v${nf(B.n)}</th></tr>${ch||'<tr><td colspan="3">تغییری در پیشرفت فعالیت‌ها نیست.</td></tr>'}</table></div></div>`}
+$('#vl').onclick=e=>{const t=e.target,g=a=>t.dataset[a];
+ if(g('v')){pend=null;return vShow(g('v'))}
+ if(g('x')){if(pend==g('x')){const id=+g('x');V=V.filter(v=>v.id!==id);sel.delete(id);pend=null;vSave();if(cur===id)cur=null;return vRender()}pend=g('x');return vRender()}
+ if(t.id==='clr'){if(pend==='all'){V=[];sel.clear();cur=null;pend=null;vSave();$('#app').hidden=true;return vRender()}pend='all';return vRender()}
+ if(t.id==='cmp')return vCmp();
+ if(g('s')){const id=+g('s');t.checked?sel.add(id):sel.delete(id)}};
+$('#hist').onclick=()=>{$('#vp').hidden=!$('#vp').hidden};
+setTimeout(()=>{vLoad();vRender();if(V.length){$('#vp').hidden=false;vShow(V[V.length-1].id)}},0);
+const tag=t=>`<span class="tag t-${t}">${t}</span>`;
+function tbl(id,head,rows){$(id).innerHTML=rows.length?`<table><tr>${head.map(h=>'<th>'+h+'</th>').join('')}</tr>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</table>`:'<div class="sub">موردی ثبت نشده است.</div>'}
+function render(D){const S=D.Station_Info[0],K=Object.fromEntries(D.KPI_Summary.map(k=>[k.KPI_Key,k]));
+ $('#ttl').textContent=S.Station_Name+' – '+(S.Line||'خط ۷ مترو تهران');$('#sub').textContent=`فاز ساخت · تاریخ گزارش ${dt(S.Data_Date)} · پیمانکار: ${S.Contractor||'—'}`;
+ $('#app').hidden=false;
+ const ap=num(K.Actual_Progress?.Value)||0,pp=num(K.Planned_Progress?.Value)||0;
+ $('#fl').style.width=ap*100+'%';$('#pm').style.right=pp*100+'%';
+ $('#r0').textContent='کیلومتراژ '+nf(S.Chainage_Start_m);$('#r1').textContent=nf(S.Chainage_End_m);
+ $('#rm').textContent=`پیشرفت واقعی ${pc(ap)} · برنامه‌ای ${pc(pp)} (خط نارنجی)`;
+ $('#kp').innerHTML=D.KPI_Summary.map(k=>{const v=num(k.Value),u=k.Unit;let t=v==null?'—':u==='درصد'?pc(v):u==='م.ریال'?bn(v)+' میلیارد تومان':nf(v,2);
+  const c={'سبز':'g','زرد':'y','قرمز':'r'}[k.RAG_Status]||'';return `<div class="k ${c}"><b>${t}</b><span>${k.KPI_Name}</span></div>`}).join('');
+ const M=D.Monthly_Progress,lb=M.map(m=>String(m.Period_Jalali).split(' ')[0]);
+ line('#c1',lb,[[M.map(m=>num(m.Planned_Cum_Pct)),'var(--pl)'],[M.map(m=>num(m.Actual_Cum_Pct)),'var(--ac)']],0,1);
+ const ix=M.flatMap(m=>[num(m.SPI),num(m.CPI)]).filter(v=>v!=null),lo=Math.floor(Math.min(...ix,.8)*10)/10,hi=Math.ceil(Math.max(...ix,1.05)*10)/10;
+ line('#c2',lb,[[M.map(m=>num(m.SPI)),'var(--bar)'],[M.map(m=>num(m.CPI)),'var(--ac)']],lo,hi,1);
+ $('#wb').innerHTML=D.WBS_Activities.map(a=>{const p=num(a.Planned_Pct)||0,r=num(a.Actual_Pct)||0;
+  return `<div>${a.Activity_Name} ${tag(a.Status)}<div class="bar"><i style="width:${p*100}%;background:var(--pl);opacity:.55"></i></div><div class="bar"><i style="width:${r*100}%;background:var(--ac)"></i></div></div>`}).join('')+'<div class="lg"><span><i style="background:var(--pl)"></i>برنامه‌ای</span><span><i style="background:var(--ac)"></i>واقعی</span></div>';
+ const mx=Math.max(...D.Cost_Breakdown.map(c=>num(c.Budget_MRial)||0),1);
+ $('#cb').innerHTML=D.Cost_Breakdown.map(c=>{const b=num(c.Budget_MRial)||0,a=num(c.Actual_MRial)||0,f=num(c.Forecast_MRial)||0;
+  return `<div>${c.Cost_Category}<span class="sub"> · بودجه ${bn(b)} · واقعی ${bn(a)} · برآورد ${bn(f)}</span><div class="bar"><i style="width:${b/mx*100}%;background:var(--ln)"></i><i style="width:${a/mx*100}%;background:var(--bar)"></i></div><div class="bar"><i style="width:${f/mx*100}%;background:${f>b?'var(--bd)':'var(--ok)'}"></i></div></div>`}).join('');
+ tbl('#nc',['کد','شرح','شدت','روز باز'],D.Quality_NCR.filter(n=>n.Status!=='بسته').map(n=>[n.NCR_ID,n.Description,tag(n.Severity),nf(n.Days_Open)]));
+ tbl('#rk',['کد','شرح','امتیاز','سطح'],D.Risk_Register.filter(r=>r.Status!=='بسته').sort((a,b)=>b.Score-a.Score).slice(0,5).map(r=>[r.Risk_ID,r.Description,nf(r.Score),tag(r.Level)]));
+ tbl('#ia',['شرح','مسئول','سررسید'],D.Issues_Actions.filter(a=>+a.Overdue_Flag===1).map(a=>[a.Description,a.Responsible||'',dt(a.Due_Date)]));
+ tbl('#co',['موضوع','نوع','اثر مالی (میلیارد تومان)','اثر زمانی (روز)','وضعیت'],D.Change_Orders.map(c=>[c.Title,c.Type,bn(num(c.Cost_Impact_MRial)||0),nf(c.Time_Impact_Days),c.Status]));
+}
+let G=[],gi=0,gdb=null,gas=null,gpend=false,gtm=null;const GP='gallery/main',GK='l7_gallery';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gSrc=g=>g.url?g.url:`/_blob/${encodeURIComponent(g.id)}`;
+function gLoad(){try{const x=JSON.parse(localStorage.getItem(GK)||'[]');if(Array.isArray(x))G=x}catch(e){G=[]}}
+async function gSave(next){G=next;try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}
+ if(gdb)await gdb.doc(GP).set({items:G})}
+function gR(){const b=$('#gb');
+ if(!G.length){b.innerHTML='<div class="gempty">هنوز تصویری اضافه نشده است. آدرس تصویر ابری را وارد کنید یا فایل عکس آپلود نمایید.</div>';$('#gth').innerHTML='';$('#gcap').textContent='';return}
+ gi=(gi+G.length)%G.length;const g=G[gi],src=esc(gSrc(g));
+ b.innerHTML=`<img src="${src}" referrerpolicy="no-referrer" alt="${esc(g.cap||'')}" onerror="this.outerHTML='<div class=gempty>بارگذاری تصویر از این آدرس ناموفق بود. از صحت لینک ابری و دسترسی عمومی آن مطمئن شوید.</div>'">`;
+ $('#gcap').textContent=nf(gi+1)+' از '+nf(G.length)+(g.cap?' · '+g.cap:'');
+ $('#gth').innerHTML=G.map((x,i)=>`<img src="${esc(gSrc(x))}" referrerpolicy="no-referrer" data-i="${i}" class="${i===gi?'on':''}" alt="">`).join('')}
+function gNav(d){gi+=d;gpend=false;$('#gdel').textContent='حذف تصویر جاری';gR()}
+$('#gp').onclick=()=>gNav(-1);$('#gn').onclick=()=>gNav(1);
+$('#gth').onclick=e=>{const i=e.target.dataset.i;if(i!=null){gi=+i;gR()}};
+$('#gl').onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')gNav(1);if(e.key==='ArrowRight')gNav(-1)};
+$('#gpl').onclick=()=>{if(gtm){clearInterval(gtm);gtm=null;$('#gpl').textContent='پخش خودکار'}else{gtm=setInterval(()=>gNav(1),4000);$('#gpl').textContent='توقف پخش'}};
+async function addCloudUrl(){const inp=$('#gurl'),capInp=$('#gcapin'),st=$('#gst'),raw=inp.value.trim();
+ if(!raw){st.textContent='لطفاً آدرس تصویر ابری را وارد کنید.';inp.focus();return}
+ let ok=false;try{const u=new URL(raw);ok=u.protocol==='https:'||u.protocol==='http:'}catch(e){ok=raw.startsWith('data:image/')}
+ if(!ok){st.textContent='آدرس واردشده معتبر نیست؛ لینک باید با https:// شروع شود.';inp.focus();return}
+ const item={url:raw,cap:capInp.value.trim(),at:Date.now()};
+ try{await gSave([...G,item]);inp.value='';capInp.value='';gi=G.length-1;st.textContent='تصویر از لینک ابری اضافه شد.';gR()}
+ catch(x){st.textContent='ثبت تصویر ناموفق بود ('+(x.code||x.message||'خطا')+')'}}
+$('#gurladd').onclick=addCloudUrl;
+$('#gurl').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addCloudUrl()}};
+$('#gcapin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addCloudUrl()}};
+function readImgDataUrl(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=()=>res(r.result);
+ im.onload=()=>{const m=1280,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(file)})}
+$('#gadd').onclick=()=>$('#gf').click();
+$('#gf').onchange=async e=>{const fs=[...e.target.files],st=$('#gst'),add=[],first=G.length;e.target.value='';
+ for(let i=0;i<fs.length;i++){st.textContent='در حال پردازش '+nf(i+1)+' از '+nf(fs.length)+'…';
+  try{const cap=fs[i].name.replace(/\.[^.]+$/,'');
+   if(gas){const r=await gas.upload(fs[i]);add.push({id:r.id,cap,at:Date.now()})}
+   else{const url=await readImgDataUrl(fs[i]);add.push({url,cap,at:Date.now()})}}
+  catch(x){st.textContent='آپلود '+fs[i].name+' ناموفق بود ('+(x.code||'خطا')+')'}}
+ if(add.length)try{await gSave([...G,...add]);st.textContent=nf(add.length)+' تصویر اضافه شد.';gi=first;gR()}catch(x){st.textContent='ثبت در فهرست گالری ناموفق بود ('+(x.code||'خطا')+')'}};
+$('#gdel').onclick=async()=>{if(!G.length)return;if(!gpend){gpend=true;$('#gdel').textContent='تأیید حذف';return}
+ gpend=false;$('#gdel').textContent='حذف تصویر جاری';const g=G[gi];
+ try{await gSave(G.filter((_,i)=>i!==gi));if(g.id&&gas)await gas.delete(g.id);$('#gst').textContent='تصویر حذف شد.';gR()}catch(x){$('#gst').textContent='حذف ناموفق بود ('+(x.code||'خطا')+')'}};
+
+// --- بک‌آپ و بازیابی کامل JSON (شامل داده‌های پروژه و URL تصاویر گالری) ---
+function dlBlob(blob,filename){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#jexp').onclick=()=>{
+ const payload={
+  app:'L7_Station_Dashboard',
+  version:'1.0',
+  exportedAt:new Date().toISOString(),
+  currentVersionId:cur,
+  versions:V,
+  gallery:G.map(g=>({
+   url:g.url||(g.id?`/_blob/${encodeURIComponent(g.id)}`:''),
+   ...(g.id?{id:g.id}:{}),
+   cap:g.cap||'',
+   at:g.at||Date.now()
+  }))
+ };
+ const stamp=new Date().toISOString().slice(0,10);
+ dlBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),`L7_Station_Backup_${stamp}.json`);
+ msg(`فایل پشتیبان JSON شامل ${nf(V.length)} نسخه داده و ${nf(G.length)} آدرس تصویر گالری دانلود شد.`)
+};
+
+$('#jimp').onclick=()=>$('#jf').click();
+$('#jf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=async()=>{try{
+  const parsed=JSON.parse(r.result,isoRev);
+  const rawVersions=Array.isArray(parsed?.versions)?parsed.versions:null;
+  const rawGallery=Array.isArray(parsed?.gallery)?parsed.gallery:(Array.isArray(parsed)?parsed:null);
+  if(!rawVersions&&!rawGallery)return msg('ساختار فایل JSON معتبر نیست؛ کلیدهای versions یا gallery یافت نشد.',['فایل انتخاب‌شده مربوط به بک‌آپ این داشبورد نیست.']);
+  if(rawVersions){
+   V=rawVersions.filter(v=>v&&v.D&&v.K);
+   cur=(parsed.currentVersionId&&V.some(v=>v.id==parsed.currentVersionId))?parsed.currentVersionId:(V[V.length-1]?.id??null);
+   vSave();vRender();
+   if(V.length){$('#vp').hidden=false;vShow(cur)}else{$('#app').hidden=true}
+  }
+  if(rawGallery){
+   const cleanG=rawGallery.filter(x=>x&&(x.url||x.id)).map(x=>({
+    ...(x.url?{url:String(x.url)}:{}),
+    ...(x.id?{id:String(x.id)}:{}),
+    cap:x.cap?String(x.cap):'',
+    at:x.at||Date.now()
+   }));
+   await gSave(cleanG);gi=0;gR();
+  }
+  msg(`بازیابی JSON با موفقیت انجام شد: ${nf(V.length)} نسخه داده و ${nf(G.length)} تصویر در گالری بارگذاری شد.`);
+ }catch(x){msg('فایل JSON خوانده نشد. یک فایل پشتیبان معتبر انتخاب کنید.',['جزئیات: '+x.message])}};
+ r.readAsText(f,'utf-8');e.target.value=''
+};
+
+// --- دانلود اکسل مطابق قالب مصوب + شیت لینک تصاویر گالری ---
+$('#xexp').onclick=()=>{
+ const wb=XLSX.utils.book_new();
+ const active=V.find(v=>v.id==cur)||V[V.length-1];
+ const hasData=Boolean(active&&active.D);
+ for(const [sheetName,reqKeys] of Object.entries(REQ)){
+  const rows=hasData?(active.D[sheetName]||[]):[];
+  const extraKeys=rows.length?Object.keys(rows[0]).filter(k=>!reqKeys.includes(k)):[];
+  const cols=[...reqKeys,...extraKeys];
+  const aoa=[
+   [`داشبورد مدیریتی ایستگاه – خط ۷ مترو تهران | شیت ${sheetName}`],
+   cols
+  ];
+  if(rows.length){
+   rows.forEach(row=>aoa.push(cols.map(k=>row[k]??null)));
+  }else{
+   aoa.push(cols.map(()=>null));
+  }
+  const ws=XLSX.utils.aoa_to_sheet(aoa,{cellDates:true});
+  XLSX.utils.book_append_sheet(wb,ws,sheetName);
+ }
+ const gAoa=[
+  ['فهرست تصاویر ابری گالری پیشرفت کارگاه'],
+  ['Index','Caption','Image_URL','Added_At'],
+  ...G.map((g,idx)=>[idx+1,g.cap||'',gSrc(g),g.at?new Date(g.at).toISOString():''])
+ ];
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(gAoa),'Gallery_Images');
+ const stamp=new Date().toISOString().slice(0,10);
+ const fname=hasData?`L7_Station_Data_v${active.n}_${stamp}.xlsx`:`L7_Station_Template_${stamp}.xlsx`;
+ XLSX.writeFile(wb,fname);
+ msg(hasData?`فایل اکسل نسخه v${nf(active.n)} به همراه شیت لینک تصاویر گالری دانلود شد.`:'قالب خام اکسل (۱۳ شیت مصوب + شیت تصاویر) دانلود شد.')
+};
+
+async function gInit(){try{gas=await claude.use('assets')}catch(e){gas=null}
+ try{gdb=await claude.use('db')}catch(e){gdb=null}
+ if(!gdb)return gR();
+ const to=setTimeout(gR,10000);
+ gdb.doc(GP).onSnapshot(s=>{clearTimeout(to);const d=s.exists?s.data():null;if(d&&Array.isArray(d.items)){G=d.items;try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}}gR()},()=>{clearTimeout(to);gR()})}
+gLoad();gR();if(window.claude)gInit();
+</script>
+</body>
+</html>
